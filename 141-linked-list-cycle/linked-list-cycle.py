@@ -30,7 +30,7 @@ class Solution:
     def hasCycle(self, head: Optional[ListNode]) -> bool:
         slow = head
         fast = head
-
+        # Time: O(n), Space: O(1)
 
         while fast is not None and fast.next is not None:
             slow = slow.next
