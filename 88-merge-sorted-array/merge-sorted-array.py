@@ -3,6 +3,35 @@ class Solution:
         """
         Do not return anything, modify nums1 in-place instead.
         """
+        # nums1[:] = sorted(nums1[:m] + nums2[:n])
+        # return nums1[:]
+        # Time: O((m+n) log(m+n))
+        # Space: O(m+n)
+
+
+        """ -----------------------------------------"""
+        # Optimal approach (Three pointers)
+        # Time: O(m+n)
+        # Space: O(1)
+
+        a = m - 1
+        b = n - 1
+        c = m + n - 1
+
+        while b >= 0:
+            if a >= 0 and nums1[a] > nums2[b]:
+                nums1[c] = nums1[a]
+                a -= 1
+            else:
+                nums1[c] = nums2[b]
+                b -= 1
+
+            c -= 1
+
+        """-------------------------------------------
+        # Time: O(m+n)
+        # Space: O(m+n)
+
         lst = [0]*(m+n)
         cnt = 0
 
@@ -32,6 +61,7 @@ class Solution:
         
         nums1[:] = lst
         return nums1
+        """
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
