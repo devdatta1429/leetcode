@@ -2,30 +2,50 @@ import heapq
 
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-
-        # Step 1: Count frequency
         dic = {}
+        for ik in nums:
+            dic[ik] = dic.get(ik,0) + 1
 
-        for i in nums:
-            dic[i] = dic.get(i, 0) + 1
+        lst = [[] for l in range(len(nums) + 1)]
 
-        # Step 2: Create a min heap
-        min_heap = []
+        for i,j in dic.items():
+            lst[j].append(i)
 
-        for num, freq in dic.items():
-            heapq.heappush(min_heap, (freq, num))
+        lst2 = []
 
-            # Keep only k elements
-            if len(min_heap) > k:
-                heapq.heappop(min_heap)
+        for ia in range(len(lst)- 1, 0 , -1):
+            for p in lst[ia]:
+                lst2.append(p)
 
-        # Step 3: Get the numbers
-        result = []
+            if len(lst2)==k:
+                return lst2
 
-        for freq, num in min_heap:
-            result.append(num)
 
-        return result
+
+
+        # # Step 1: Count frequency
+        # dic = {}
+
+        # for i in nums:
+        #     dic[i] = dic.get(i, 0) + 1
+
+        # # Step 2: Create a min heap
+        # min_heap = []
+
+        # for num, freq in dic.items():
+        #     heapq.heappush(min_heap, (freq, num))
+
+        #     # Keep only k elements
+        #     if len(min_heap) > k:
+        #         heapq.heappop(min_heap)
+
+        # # Step 3: Get the numbers
+        # result = []
+
+        # for freq, num in min_heap:
+        #     result.append(num)
+
+        # return result
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
